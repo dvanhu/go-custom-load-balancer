@@ -1,0 +1,14 @@
+# Binaries
+bin/
+*.exe
+*.out
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Env
+.env
+
