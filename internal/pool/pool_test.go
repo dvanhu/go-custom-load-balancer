@@ -94,7 +94,6 @@ func TestPoolHealthyFilters(t *testing.T) {
 		t.Errorf("all 3 should be healthy initially, got %d", len(p.Healthy()))
 	}
 
-	// Mark one unhealthy.
 	all := p.All()
 	all[1].SetHealthy(false)
 
