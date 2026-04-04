@@ -1,11 +1,4 @@
-// backend_server.go — a tiny HTTP server used to simulate upstream backends
-// during local testing.  Run 3 instances on ports 3001, 3002, 3003.
-//
-// Usage:
-//
-//	go run backends/server.go -port 3001 -name "backend-1"
-//	go run backends/server.go -port 3002 -name "backend-2"
-//	go run backends/server.go -port 3003 -name "backend-3"
+
 package main
 
 import (
