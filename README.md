@@ -53,29 +53,29 @@ loadbalancer/
                     │  └─────────┘  └────────┘  └──────┬──────┘    │
                     │                                   │          │
                     │              ┌────────────────────▼──────┐   │
-                    │              │      HTTP Mux              │  │
-                    │              │  /lb-metrics → metrics     │  │
-                    │              │  /*           → proxy      │  │
+                    │              │      HTTP Mux             │   │
+                    │              │  /lb-metrics → metrics    │   │
+                    │              │  /*           → proxy     │   │
                     │              └────────────┬──────────────┘   │
                     │                           │                  │
                     │              ┌────────────▼──────────────┐   │
-                    │              │      Proxy Handler         │  │
-                    │              │  1. Get healthy backends   │  │
-                    │              │  2. Pick via Balancer      │  │
-                    │              │  3. Forward + stream resp  │  │
-                    │              │  4. Retry on failure       │  │
+                    │              │      Proxy Handler        │   │
+                    │              │  1. Get healthy backends  │   │
+                    │              │  2. Pick via Balancer     │   │
+                    │              │  3. Forward + stream resp │   │
+                    │              │  4. Retry on failure      │   │
                     │              └────────────┬──────────────┘   │
                     │                           │                  │
                     │              ┌────────────▼──────────────┐   │
-                    │              │      Backend Pool          │  │
-                    │              │  [backend-1] [backend-2]   │  │
-                    │              │  [backend-3]               │  │
+                    │              │      Backend Pool         │   │
+                    │              │  [backend-1] [backend-2]  │   │
+                    │              │  [backend-3]              │   │
                     │              └────────────▲──────────────┘   │
                     │                           │                  │
                     │              ┌────────────┴──────────────┐   │
-                    │              │    Health Checker          │  │
-                    │              │  (background goroutine)    │  │
-                    │              │  GET /health every 10s     │  │
+                    │              │    Health Checker         │   │
+                    │              │  (background goroutine)   │   │
+                    │              │  GET /health every 10s    │   │
                     │              └───────────────────────────┘   │
                     └──────────────────────────────────────────────┘
                                          │  │  │
