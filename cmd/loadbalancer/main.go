@@ -23,9 +23,9 @@ import (
 )
 
 func main() {
-	// ----------------------------------------------------------------
+	
 	// Logger (structured JSON in production, text in dev)
-	// ----------------------------------------------------------------
+	
 	logLevel := slog.LevelInfo
 	if os.Getenv("LB_DEBUG") != "" {
 		logLevel = slog.LevelDebug
