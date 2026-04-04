@@ -102,7 +102,6 @@ func Default() *Config {
 	}
 }
 
-// Load reads a JSON config file, falling back to defaults for missing fields.
 func Load(path string) (*Config, error) {
 	cfg := Default()
 	if path == "" {
