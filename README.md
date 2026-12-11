@@ -43,47 +43,7 @@ loadbalancer/
 
 ## Architecture
 
-```
-                    ┌───────────────────────────────────────────── ┐
-                    │              Load Balancer (:8080)           │
-                    │                                              │
-  Client ──────────►│  middleware stack                            │
-  HTTP request      │  ┌─────────┐  ┌────────┐  ┌─────────────┐    │
-                    │  │ Recover │→ │ Logger │→ │ Rate Limit  │    │
-                    │  └─────────┘  └────────┘  └──────┬──────┘    │
-                    │                                   │          │
-                    │              ┌────────────────────▼──────┐   │
-                    │              │      HTTP Mux             │   │
-                    │              │  /lb-metrics → metrics    │   │
-                    │              │  /*           → proxy     │   │
-                    │              └────────────┬──────────────┘   │
-                    │                           │                  │
-                    │              ┌────────────▼──────────────┐   │
-                    │              │      Proxy Handler        │   │
-                    │              │  1. Get healthy backends  │   │
-                    │              │  2. Pick via Balancer     │   │
-                    │              │  3. Forward + stream resp │   │
-                    │              │  4. Retry on failure      │   │
-                    │              └────────────┬──────────────┘   │
-                    │                           │                  │
-                    │              ┌────────────▼──────────────┐   │
-                    │              │      Backend Pool         │   │
-                    │              │  [backend-1] [backend-2]  │   │
-                    │              │  [backend-3]              │   │
-                    │              └────────────▲──────────────┘   │
-                    │                           │                  │
-                    │              ┌────────────┴──────────────┐   │
-                    │              │    Health Checker         │   │
-                    │              │  (background goroutine)   │   │
-                    │              │  GET /health every 10s    │   │
-                    │              └───────────────────────────┘   │
-                    └──────────────────────────────────────────────┘
-                                         │  │  │
-                              ┌──────────┘  │  └──────────┐
-                              ▼             ▼             ▼
-                         backend-1    backend-2    backend-3
-                          :3001        :3002        :3003
-```
+<img width="6564" height="10240" alt="dvanhu-go-custom-load-balancer-diagram" src="https://github.com/user-attachments/assets/de38157d-e023-4ffc-a6f7-9641b85bc9b2" />
 
 ---
 
